@@ -1,0 +1,121 @@
+﻿== Eval-only same-commit IBM17 ==
+UTC_START=2026-06-01T17:48:23Z
+ROOT=/home/ubuntu/archgen_samecommit_archive_sudo_repro_20260601_172300Z
+LOG=/home/ubuntu/archgen_samecommit_archive_sudo_repro_20260601_172300Z/logs/eval_only_ibm17_20260601_174823Z.log
+== Host ==
+Mon Jun  1 17:48:23 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.126.09             Driver Version: 580.126.09     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX 6000 Ada Gene...    On  |   00000000:01:00.0 Off |                  Off |
+| 30%   35C    P8              6W /  300W |       2MiB /  49140MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Docker version 29.1.5, build 0e6fee6
+== Built image ==
+IMAGE_ID=sha256:357d0335532121153c59f60e5f27cb35573325b10613a5b0f8f1f642682d887c CREATED=2026-06-01T17:42:45.612428351Z
+== Fingerprints with entrypoint override ==
+++ git -C /opt/Xplace rev-parse HEAD
++ echo XPLACE_COMMIT=e370422f31479340f92f339e2cadb7fb16392a05
+XPLACE_COMMIT=e370422f31479340f92f339e2cadb7fb16392a05
+++ git -C /challenge/external/MacroPlacement rev-parse HEAD
+MACROPLACEMENT_COMMIT=20eddb6b35232e86e6008b9deec8da77633a2f07
++ echo MACROPLACEMENT_COMMIT=20eddb6b35232e86e6008b9deec8da77633a2f07
++ sha256sum /challenge/submissions/submission_8.py /challenge/Dockerfile
+sha256sum: /challenge/Dockerfile: No such file or directory
+08960028a6dc19236606a7af0a206d704427366a7637c5f8e181ffb193c0205f  /challenge/submissions/submission_8.py
++ sha256sum /opt/Xplace/cpp_to_py/cpybin/hpwl_cuda.cpython-311-x86_64-linux-gnu.so /opt/Xplace/cpp_to_py/cpybin/wa_wirelength_hpwl_cuda.cpython-311-x86_64-linux-gnu.so /opt/Xplace/cpp_to_py/cpybin/wa_wirelength_hpwl_cuda.cpython-311-x86_64-linux-gnu.so /opt/Xplace/cpp_to_py/cpybin/wirelength_timing_cuda.cpython-311-x86_64-linux-gnu.so
+96caa555da37a1841e4efce88596178ae50a7caa6b6c2ece6eceb1be7feed02b  /opt/Xplace/cpp_to_py/cpybin/hpwl_cuda.cpython-311-x86_64-linux-gnu.so
+880bfd8e71137378df716878cd776737b8504a776a4f68d7b841f116874a8085  /opt/Xplace/cpp_to_py/cpybin/wa_wirelength_hpwl_cuda.cpython-311-x86_64-linux-gnu.so
+880bfd8e71137378df716878cd776737b8504a776a4f68d7b841f116874a8085  /opt/Xplace/cpp_to_py/cpybin/wa_wirelength_hpwl_cuda.cpython-311-x86_64-linux-gnu.so
+e04444153172c0e405fdf2f164327d8b718f5f69a70eb18404cc57faac594a63  /opt/Xplace/cpp_to_py/cpybin/wirelength_timing_cuda.cpython-311-x86_64-linux-gnu.so
++ python -
+torch 2.5.1+cu124
+torch_cuda 12.4
+cuda_available True
+device NVIDIA RTX 6000 Ada Generation
+capability (8, 9)
+== Docker evaluate IBM17 judge-style ==
+================================================================================
+evaluate Â· OptimalPlacer  (submissions/submission_8.py)
+================================================================================
+
+  ibm17... #[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] start bench=ibm17 density=0.8 route_weight=0.01 bins=128 iters=1200 timeout=300.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=293 overlap_after=0 dt=2.67s
+[EVO108-XRA] done dt=23.5s moved=2604/2604 proxy=1.551982 wl=0.065464 den=0.474418 cong=2.498619 overlap=0
+[EVO108-XRA] candidate=xra_archive gate accept reason=none evo_proxy=1.672916 xra_proxy=1.551982 xra_den=0.474418 xra_cong=2.498619
+[EVO108-XRA] start bench=ibm17 density=0.78 route_weight=0.015 bins=128 iters=1000 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=379 overlap_after=0 dt=2.67s
+[EVO108-XRA] done dt=21.0s moved=2604/2604 proxy=1.395723 wl=0.063725 den=0.500600 cong=2.163398 overlap=0
+[EVO108-XRA] candidate=xra_conservative gate accept reason=none evo_proxy=1.672916 xra_proxy=1.395723 xra_den=0.500600 xra_cong=2.163398
+[EVO108-XRA] start bench=ibm17 density=0.72 route_weight=0.02 bins=128 iters=800 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=1466 overlap_after=0 dt=2.68s
+[EVO108-XRA] done dt=14.1s moved=2604/2604 proxy=3.023375 wl=0.040761 den=2.464823 cong=3.500404 overlap=0
+[EVO108-XRA] candidate=xra_safe gate reject reason=density_abs=2.4648>1.2500,density_ratio=2.4648>0.7049*1.80+0.20,congestion_abs=3.5004>3.2000 evo_proxy=1.672916 xra_proxy=3.023375 xra_den=2.464823 xra_cong=3.500404
+[EVO108-SCOUT] start candidate=evo108 seed_proxy=1.672916 seconds=75.0
+[EVO108-GPU] pass=0 accepted=911 eval=16146 cur=1.479754 best=1.479754 wl=0.070537 den=0.730177 cong=2.088257 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=evo108 seed_proxy=1.672916 scout_proxy=1.479754 wl=0.070537 den=0.730177 cong=2.088257 overlap=1
+[EVO108-SCOUT] start candidate=xra_archive seed_proxy=1.551982 seconds=75.0
+[EVO108-GPU] pass=0 accepted=747 eval=16456 cur=1.476008 best=1.476008 wl=0.075198 den=0.648086 cong=2.153535 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=xra_archive seed_proxy=1.551982 scout_proxy=1.476008 wl=0.075198 den=0.648086 cong=2.153535 overlap=0
+[EVO108-SCOUT] start candidate=xra_conservative seed_proxy=1.395723 seconds=75.0
+[EVO108-GPU] pass=0 accepted=786 eval=16599 cur=1.340210 best=1.340210 wl=0.075246 den=0.663954 cong=1.865973 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=xra_conservative seed_proxy=1.395723 scout_proxy=1.340210 wl=0.075246 den=0.663954 cong=1.865973 overlap=0
+[EVO108-HYBRID] selected_seed=xra_conservative
+[EVO108-GPU] starting GPU CD seconds=2995.4 force_full_time=1 target_total_s=3300.0
+[EVO108-GPU] pass=0 accepted=6259 eval=111996 cur=1.184474 best=1.184474 wl=0.074067 den=0.516166 cong=1.704647 mode=normal plateau=0 rem=2483.4s
+[EVO108-GPU] pass=1 accepted=2297 eval=88863 cur=1.172281 best=1.172281 wl=0.073470 den=0.510401 cong=1.687220 mode=unsat_big_top1875 plateau=0 rem=2125.4s
+[EVO108-GPU] pass=2 accepted=1487 eval=88890 cur=1.167473 best=1.167473 wl=0.073100 den=0.507552 cong=1.681194 mode=unsat_big_top1875 plateau=0 rem=1779.9s
+[EVO108-GPU] pass=3 accepted=1008 eval=88872 cur=1.164666 best=1.164666 wl=0.072919 den=0.508252 cong=1.675241 mode=unsat_big_top1875 plateau=0 rem=1440.0s
+[EVO108-GPU] pass=4 accepted=774 eval=88860 cur=1.162217 best=1.162217 wl=0.072795 den=0.507479 cong=1.671364 mode=unsat_big_top1875 plateau=0 rem=1103.1s
+[EVO108-GPU] pass=5 accepted=827 eval=88864 cur=1.160134 best=1.160134 wl=0.072753 den=0.505472 cong=1.669290 mode=unsat_big_top1875 plateau=0 rem=769.6s
+[EVO108-GPU] pass=6 accepted=791 eval=88866 cur=1.157815 best=1.157815 wl=0.072771 den=0.503278 cong=1.666809 mode=unsat_big_top1875 plateau=0 rem=437.2s
+[EVO108-GPU] pass=7 accepted=622 eval=88850 cur=1.157392 best=1.157392 wl=0.072714 den=0.504107 cong=1.665249 mode=unsat_big_top1875 plateau=0 rem=106.7s
+[EVO108-GPU] pass=8 accepted=31 eval=32140 cur=1.157333 best=1.157333 wl=0.072701 den=0.504303 cong=1.664961 mode=unsat_big_top1875 plateau=0 rem=0.0s
+[EVO108-GPU] SUMMARY proxy=1.157333 wl=0.072701 den=0.504303 cong=1.664961 total=3290.28s
+proxy=1.1573  (wl=0.073 den=0.504 cong=1.665)  VALID  [3290.39s]
+EVAL_RC=0
+UTC_END=2026-06-01T18:45:01Z
+

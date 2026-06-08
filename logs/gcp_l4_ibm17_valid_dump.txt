@@ -1,0 +1,136 @@
+﻿================================================================================
+Archgen Submission 8 Fresh Docker IBM17 Final Dump
+================================================================================
+host=archgen-ibm17-sweep-l4-1
+utc_now=2026-05-30T11:49:54Z
+repo_dir=/home/navee/judge_repro_archgen
+image=archgen-submission-8-fresh
+command=docker run --rm --network none --gpus all --name archgen_sub8_fresh_ibm17 archgen-submission-8-fresh submissions/submission_8.py -b ibm17
+log=/home/navee/judge_repro_logs/sub8_ibm17_fresh_20260530_104915.log
+
+--- Copied Source Metadata ---
+branch=[REDACTED_SUBMISSION_BRANCH]
+commit=[REDACTED_SUBMISSION_COMMIT]
+archive_sha256=3416CDB0DCFD850627F71B85E7533CA2D1C3B489698BD3751601CC76566E14DF
+source_path=D:\startup\MP-contest\macro-place-challenge-2026-submission-score121
+copied_at_utc=2026-05-30T10:21:12Z
+
+--- Source SHA256 ---
+dccb847d3e63c359477b1eee22393457f9286581290163f4c63a55e4b6311fd2  Dockerfile
+08960028a6dc19236606a7af0a206d704427366a7637c5f8e181ffb193c0205f  submissions/submission_8.py
+fce0273340e41670b236894bc0c5e602aecc3498b38c8992fb9a77ad3f3db788  submissions/bookshelf_to_lefdef.py
+
+--- Docker Env Check ---
+EVO_XRA_XPLACE_ROOT=/opt/Xplace
+XPLACE_PYTHON=/opt/conda/bin/python
+EVO_TARGET_TOTAL_TIME_S=3300
+AUTODMP_TOTAL_TIME_LIMIT=3300
+EVO_UNDER60_DEADLINE_S=3420
+
+--- Xplace Path Check ---
+XPLACE_DIR_OK=/opt/Xplace
+XPLACE_MAIN_OK=/opt/Xplace/main.py
+NO_HOME_XPLACE_OK=1
+
+--- Bad Path Search ---
+BAD_PATH_PRESENT=0
+No FileNotFoundError and no /home/jishnu21/Xplace appeared in the IBM17 Docker run.
+
+--- Key Markers ---
+17:[EVO108-XRA] start bench=ibm17 density=0.8 route_weight=0.01 bins=128 iters=1200 timeout=300.0
+24:[EVO108-XRA] legalize overlap_before=293 overlap_after=0 dt=7.02s
+25:[EVO108-XRA] done dt=31.6s moved=2604/2604 proxy=1.551982 wl=0.065464 den=0.474418 cong=2.498619 overlap=0
+26:[EVO108-XRA] candidate=xra_archive gate accept reason=none evo_proxy=1.672916 xra_proxy=1.551982 xra_den=0.474418 xra_cong=2.498619
+27:[EVO108-XRA] start bench=ibm17 density=0.78 route_weight=0.015 bins=128 iters=1000 timeout=180.0
+34:[EVO108-XRA] legalize overlap_before=379 overlap_after=0 dt=7.01s
+35:[EVO108-XRA] done dt=29.8s moved=2604/2604 proxy=1.395723 wl=0.063725 den=0.500600 cong=2.163398 overlap=0
+36:[EVO108-XRA] candidate=xra_conservative gate accept reason=none evo_proxy=1.672916 xra_proxy=1.395723 xra_den=0.500600 xra_cong=2.163398
+37:[EVO108-XRA] start bench=ibm17 density=0.72 route_weight=0.02 bins=128 iters=800 timeout=180.0
+44:[EVO108-XRA] legalize overlap_before=1466 overlap_after=0 dt=7.02s
+45:[EVO108-XRA] done dt=21.3s moved=2604/2604 proxy=3.016152 wl=0.040542 den=2.459440 cong=3.491780 overlap=0
+46:[EVO108-XRA] candidate=xra_safe gate reject reason=density_abs=2.4594>1.2500,density_ratio=2.4594>0.7049*1.80+0.20,congestion_abs=3.4918>3.2000 evo_proxy=1.672916 xra_proxy=3.016152 xra_den=2.459440 xra_cong=3.491780
+47:[EVO108-SCOUT] start candidate=evo108 seed_proxy=1.672916 seconds=75.0
+48:[EVO108-GPU] pass=0 accepted=360 eval=6138 cur=1.525693 best=1.525693 wl=0.067288 den=0.775465 cong=2.141345 mode=normal plateau=0 rem=0.0s
+49:[EVO108-SCOUT] done candidate=evo108 seed_proxy=1.672916 scout_proxy=1.525693 wl=0.067288 den=0.775465 cong=2.141345 overlap=1
+50:[EVO108-SCOUT] start candidate=xra_archive seed_proxy=1.551982 seconds=75.0
+51:[EVO108-GPU] pass=0 accepted=271 eval=6144 cur=1.507514 best=1.507514 wl=0.072072 den=0.654753 cong=2.216132 mode=normal plateau=0 rem=0.0s
+52:[EVO108-SCOUT] done candidate=xra_archive seed_proxy=1.551982 scout_proxy=1.507514 wl=0.072072 den=0.654753 cong=2.216132 overlap=0
+53:[EVO108-SCOUT] start candidate=xra_conservative seed_proxy=1.395723 seconds=75.0
+54:[EVO108-GPU] pass=0 accepted=304 eval=6141 cur=1.373411 best=1.373411 wl=0.072357 den=0.685714 cong=1.916395 mode=normal plateau=0 rem=0.0s
+55:[EVO108-SCOUT] done candidate=xra_conservative seed_proxy=1.395723 scout_proxy=1.373411 wl=0.072357 den=0.685714 cong=1.916395 overlap=0
+56:[EVO108-HYBRID] selected_seed=xra_conservative
+57:[EVO108-GPU] starting GPU CD seconds=2959.3 force_full_time=1 target_total_s=3300.0
+58:[EVO108-GPU] pass=0 accepted=6290 eval=111465 cur=1.192821 best=1.192821 wl=0.074524 den=0.514694 cong=1.721899 mode=normal plateau=0 rem=1526.6s
+59:[EVO108-GPU] pass=1 accepted=2265 eval=88834 cur=1.178070 best=1.178070 wl=0.073872 den=0.506875 cong=1.701522 mode=unsat_big_top1875 plateau=0 rem=442.9s
+60:[EVO108-GPU] pass=2 accepted=182 eval=38449 cur=1.178138 best=1.177464 wl=0.074050 den=0.511848 cong=1.696330 mode=unsat_big_top1875 plateau=0 rem=0.0s
+61:[EVO108-GPU] SUMMARY proxy=1.177464 wl=0.074013 den=0.507003 cong=1.699901 total=3292.30s
+62:proxy=1.1775  (wl=0.074 den=0.507 cong=1.700)  VALID  [3292.44s]
+
+--- Final Result ---
+[EVO108-GPU] SUMMARY proxy=1.177464 wl=0.074013 den=0.507003 cong=1.699901 total=3292.30s
+proxy=1.1775  (wl=0.074 den=0.507 cong=1.700)  VALID  [3292.44s]
+
+--- Tail 120 ---
+================================================================================
+evaluate Â· OptimalPlacer  (submissions/submission_8.py)
+================================================================================
+
+  ibm17... #[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] start bench=ibm17 density=0.8 route_weight=0.01 bins=128 iters=1200 timeout=300.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=293 overlap_after=0 dt=7.02s
+[EVO108-XRA] done dt=31.6s moved=2604/2604 proxy=1.551982 wl=0.065464 den=0.474418 cong=2.498619 overlap=0
+[EVO108-XRA] candidate=xra_archive gate accept reason=none evo_proxy=1.672916 xra_proxy=1.551982 xra_den=0.474418 xra_cong=2.498619
+[EVO108-XRA] start bench=ibm17 density=0.78 route_weight=0.015 bins=128 iters=1000 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=379 overlap_after=0 dt=7.01s
+[EVO108-XRA] done dt=29.8s moved=2604/2604 proxy=1.395723 wl=0.063725 den=0.500600 cong=2.163398 overlap=0
+[EVO108-XRA] candidate=xra_conservative gate accept reason=none evo_proxy=1.672916 xra_proxy=1.395723 xra_den=0.500600 xra_cong=2.163398
+[EVO108-XRA] start bench=ibm17 density=0.72 route_weight=0.02 bins=128 iters=800 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=1466 overlap_after=0 dt=7.02s
+[EVO108-XRA] done dt=21.3s moved=2604/2604 proxy=3.016152 wl=0.040542 den=2.459440 cong=3.491780 overlap=0
+[EVO108-XRA] candidate=xra_safe gate reject reason=density_abs=2.4594>1.2500,density_ratio=2.4594>0.7049*1.80+0.20,congestion_abs=3.4918>3.2000 evo_proxy=1.672916 xra_proxy=3.016152 xra_den=2.459440 xra_cong=3.491780
+[EVO108-SCOUT] start candidate=evo108 seed_proxy=1.672916 seconds=75.0
+[EVO108-GPU] pass=0 accepted=360 eval=6138 cur=1.525693 best=1.525693 wl=0.067288 den=0.775465 cong=2.141345 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=evo108 seed_proxy=1.672916 scout_proxy=1.525693 wl=0.067288 den=0.775465 cong=2.141345 overlap=1
+[EVO108-SCOUT] start candidate=xra_archive seed_proxy=1.551982 seconds=75.0
+[EVO108-GPU] pass=0 accepted=271 eval=6144 cur=1.507514 best=1.507514 wl=0.072072 den=0.654753 cong=2.216132 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=xra_archive seed_proxy=1.551982 scout_proxy=1.507514 wl=0.072072 den=0.654753 cong=2.216132 overlap=0
+[EVO108-SCOUT] start candidate=xra_conservative seed_proxy=1.395723 seconds=75.0
+[EVO108-GPU] pass=0 accepted=304 eval=6141 cur=1.373411 best=1.373411 wl=0.072357 den=0.685714 cong=1.916395 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=xra_conservative seed_proxy=1.395723 scout_proxy=1.373411 wl=0.072357 den=0.685714 cong=1.916395 overlap=0
+[EVO108-HYBRID] selected_seed=xra_conservative
+[EVO108-GPU] starting GPU CD seconds=2959.3 force_full_time=1 target_total_s=3300.0
+[EVO108-GPU] pass=0 accepted=6290 eval=111465 cur=1.192821 best=1.192821 wl=0.074524 den=0.514694 cong=1.721899 mode=normal plateau=0 rem=1526.6s
+[EVO108-GPU] pass=1 accepted=2265 eval=88834 cur=1.178070 best=1.178070 wl=0.073872 den=0.506875 cong=1.701522 mode=unsat_big_top1875 plateau=0 rem=442.9s
+[EVO108-GPU] pass=2 accepted=182 eval=38449 cur=1.178138 best=1.177464 wl=0.074050 den=0.511848 cong=1.696330 mode=unsat_big_top1875 plateau=0 rem=0.0s
+[EVO108-GPU] SUMMARY proxy=1.177464 wl=0.074013 den=0.507003 cong=1.699901 total=3292.30s
+proxy=1.1775  (wl=0.074 den=0.507 cong=1.700)  VALID  [3292.44s]
+

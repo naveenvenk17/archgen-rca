@@ -1,0 +1,360 @@
+﻿[JUDGE_USER]@hrt-judge:~$ mkdir Archgen2
+[JUDGE_USER]@hrt-judge:~$ cd Archgen2
+[JUDGE_USER]@hrt-judge:~/Archgen2$ git clone -b [REDACTED_SUBMISSION_BRANCH] \
+https://github.com/naveenvenk17/macro-place-challenge-2026-submission.git
+Cloning into 'macro-place-challenge-2026-submission'...
+remote: Enumerating objects: 197, done.
+remote: Counting objects: 100% (197/197), done.
+remote: Compressing objects: 100% (146/146), done.
+remote: Total 197 (delta 80), reused 162 (delta 45), pack-reused 0 (from 0)
+Receiving objects: 100% (197/197), 13.40 MiB | 25.04 MiB/s, done.
+Resolving deltas: 100% (80/80), done.
+[JUDGE_USER]@hrt-judge:~/Archgen2$ cd macro-place-challenge-2026-submission
+[JUDGE_USER]@hrt-judge:~/Archgen2/macro-place-challenge-2026-submission$ docker build -t archgen-submission-8 -f Dockerfile .
+[+] Building 2080.4s (19/19) FINISHED                                                                                                                                     docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                                0.0s
+ => => transferring dockerfile: 2.34kB                                                                                                                                              0.0s
+ => [internal] load metadata for docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel                                                                                              0.3s
+ => [internal] load .dockerignore                                                                                                                                                   0.0s
+ => => transferring context: 209B                                                                                                                                                   0.0s
+ => [ 1/14] FROM docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel@sha256:14611869895df612b7b07227d5925f30ec3cd6673bad58ce3d84ed107950e014                                      0.0s
+ => => resolve docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel@sha256:14611869895df612b7b07227d5925f30ec3cd6673bad58ce3d84ed107950e014                                        0.0s
+ => [internal] load build context                                                                                                                                                   0.1s
+ => => transferring context: 4.44MB                                                                                                                                                 0.1s
+ => CACHED [ 2/14] RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     bison     ca-certificates     flex     git     libboost-all-dev     li  0.0s
+ => CACHED [ 3/14] WORKDIR /challenge                                                                                                                                               0.0s
+ => [ 4/14] COPY macro_place/ /challenge/macro_place/                                                                                                                               0.1s
+ => [ 5/14] COPY pyproject.toml requirements.txt LICENSE.md README.md /challenge/                                                                                                   0.0s
+ => [ 6/14] COPY support/xplace_patches/ /tmp/xplace_patches/                                                                                                                       0.0s
+ => [ 7/14] COPY submissions/ /challenge/submissions/                                                                                                                               0.0s
+ => [ 8/14] RUN git clone --depth=1 https://github.com/TILOS-AI-Institute/MacroPlacement.git     /challenge/external/MacroPlacement                                               168.7s
+ => [ 9/14] RUN pip install --no-cache-dir cmake scipy tqdm absl-py matplotlib     && pip install --no-cache-dir -e .                                                              16.6s
+ => [10/14] RUN git clone --recursive https://github.com/cuhk-eda/Xplace.git /opt/Xplace     && cp -r /tmp/xplace_patches/. /opt/Xplace/     && python -c "from pathlib import Pat  7.0s
+ => [11/14] RUN mkdir -p /opt/Xplace/build     && cd /opt/Xplace/build     && cmake -G Ninja -DCMAKE_CUDA_ARCHITECTURES=89 -DPYTHON_EXECUTABLE="$(which python)" ..     && cmak  1706.4s
+ => [12/14] RUN pip install --no-cache-dir "numpy<2.3" pandas numba cairocffi opencv-python-headless seaborn pulp igraph                                                           15.4s
+ => [13/14] COPY support/patch_macroplacement_parser.py /tmp/patch_macroplacement_parser.py                                                                                         0.1s
+ => [14/14] RUN python /tmp/patch_macroplacement_parser.py     && python -m py_compile /challenge/submissions/submission_7.py /challenge/submissions/submission_8.py /challenge/su  0.4s
+ => exporting to image                                                                                                                                                            163.2s
+ => => exporting layers                                                                                                                                                           125.4s
+ => => exporting manifest sha256:220b31492656683cd2f0b49553e33f3a1a3202364105decd1b143182aa4754a2                                                                                   0.0s
+ => => exporting config sha256:1b53e43f225d2f3fbfcf0a6c4238aaa381cac2c935dd67f5ac4919ca52d7ec1f                                                                                     0.0s
+ => => exporting attestation manifest sha256:ce94685f3e9e34411cfc8a78a089f6d92747fb84f037d9a40e514025bdc231fb                                                                       0.0s
+ => => exporting manifest list sha256:844c91fa5a55027f7bbe5f908744660cdc8fef11af19d84afec5be6a0b291583                                                                              0.0s
+ => => naming to docker.io/library/archgen-submission-8:latest                                                                                                                      0.0s
+ => => unpacking to docker.io/library/archgen-submission-8:latest                                                                                                                  37.7s
+[JUDGE_USER]@hrt-judge:~/Archgen2/macro-place-challenge-2026-submission$ docker run --rm --network none --gpus all \
+  archgen-submission-8 \
+  submissions/submission_8.py -b ibm17
+================================================================================
+evaluate Â· OptimalPlacer  (submissions/submission_8.py)
+================================================================================
+
+  ibm17... #[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] start bench=ibm17 density=0.8 route_weight=0.01 bins=128 iters=1200 timeout=300.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+=== Xplace LEF/DEF stdout (tail) ===
+[   5.762] timing_start_iter: 100
+[   5.762] timing_init_weight: 0.05
+[   5.762] decay_factor: 0.3
+[   5.762] decay_boost: 3
+[   5.763] wire_resistance_per_micron: 2.535
+[   5.763] wire_capacitance_per_micron: 1.6e-16
+[   5.763] legalization: False
+[   5.763] detail_placement: False
+[   5.763] dp_engine: default
+[   5.763] eval_by_external: False
+[   5.763] eval_engine: ntuplace4dr
+[   5.763] final_route_eval: False
+[   5.763] log_freq: 100
+[   5.763] verbose_cpp_log: False
+[   5.763] cpp_log_level: 2
+[   5.763] result_dir: result
+[   5.763] exp_id: 2026-05-30-20:51:26_mgc_superblue12
+[   5.763] log_dir: log
+[   5.763] log_name: test.log
+[   5.763] eval_dir: eval
+[   5.763] draw_placement: False
+[   5.763] write_placement: True
+[   5.763] write_global_placement: True
+[   5.763] output_dir: /tmp/evo108_xra_ibm17_d0p800_rw0p0100_it1200_1/out
+[   5.763] output_prefix: design
+[   5.764]
+[   5.826] =================
+[   6.472] Design Info:
+benchmark: custom_lefdef
+design_name: design
+lef: /tmp/evo108_xra_ibm17_d0p800_rw0p0100_it1200_1/bench/design.lef
+def: /tmp/evo108_xra_ibm17_d0p800_rw0p0100_it1200_1/bench/design.def
+[   6.472] loading from original benchmark...
+[   7.122] Start place custom_lefdef/design
+[   7.122] Use Nesterov optimizer!
+[   8.211]
+===================
+#nodes = 3347, #nets = 45825, #pins = 133186
+#Mov = 2604, #Fix = 0, #IOPin = 743, #Blkg = 0
+#ConnMov = 2604, #FloatMov = 0, #ConnFix = 0, #FloatFix = 0, #ConnIOPin = 743, #FloatIOPin = 0
+#Macros = 749, #MovMacros = 6, #FixMacros = 743
+Core Info [np.float32(0.0), np.float32(203.0), np.float32(0.0), np.float32(202.2528)]
+Site Width = 712, Row Height = 4
+#Bins = (128, 128), UnitLen = (1.58594, 1.58010)
+target density = 0.80
+===================
+[   8.211] PlaceData(custom_lefdef/design, device=cuda:0, die_info=[4], die_ll=[2], die_ur=[2], hpwl_scale=[2], hyperedge_index=[2, 133186], hyperedge_list=[133186], hyperedge_list_end=
+[45825], is_macro=[3347], is_mov_macro=[3347], microns=2000, net_mask=[45825], net_names=[45825], net_to_num_pins=[45825], net_weight=[45825], node2pin_index=[2, 133186], node2pin_list=
+[133186], node2pin_list_end=[3347], node_area=[3347, 1], node_id2region_id=[3347], node_lpos=[3347, 2], node_names=[2604], node_pos=[3347, 2], node_size=[3347, 2], node_special_type=[33
+47], node_to_num_pins=[3347, 1], pin_id2net_id=[133186], pin_id2node_id=[133186], pin_names=[133186], pin_rel_cpos=[133186, 2], pin_rel_lpos=[133186, 2], pin_size=[133186, 2], region_bo
+xes=[1, 4], region_boxes_end=[1], regions=[1], unit_len=[2])
+[   8.212] [(0, 2604, 'Mov'), (2604, 2604, 'FloatMov'), (2604, 2604, 'Fix'), (2604, 3347, 'IOPin'), (3347, 3347, 'Blkg'), (3347, 3347, 'FloatIOPin'), (3347, 3347, 'FloatFix')]
+[   8.599] start gp
+[   8.620] iter: 0 | masked_hpwl: 0.00E+00 overflow: 0.0000 obj: NAN density_weight: NAN wa_coeff: 1.2664E+02
+=== stderr (tail) ===
+/opt/Xplace/src/param_scheduler.py:479: RuntimeWarning: invalid value encountered in scalar divide
+  return (np.max(x) - np.min(x)) / np.mean(x) < threshold
+Traceback (most recent call last):
+  File "/opt/Xplace/main.py", line 120, in <module>
+    main()
+  File "/opt/Xplace/main.py", line 116, in main
+    run_placement_main(args, logger)
+  File "/opt/Xplace/src/run_placement.py", line 45, in run_placement_main
+    run_placement_single(args, logger)
+  File "/opt/Xplace/src/run_placement.py", line 10, in run_placement_single
+    res = run_placement_main_nesterov(args, logger)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/run_placement_nesterov.py", line 460, in run_placement_main_nesterov
+    node_pos, iteration, gp_hpwl, overflow, gp_time, gp_per_iter = global_placement_main(
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/run_placement_nesterov.py", line 168, in global_placement_main
+    if ps.need_to_early_stop():
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/param_scheduler.py", line 437, in need_to_early_stop
+    if not self.enable_fence and self.check_divergence(
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/param_scheduler.py", line 489, in check_divergence
+    wl_ratio = (wl_mean - self.best_metric["hpwl"]) / self.best_metric["hpwl"]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+[EVO108-XRA] fallback reason=exception error=RuntimeError('Xplace LEF/DEF run failed in 12.3s (exit 1)')
+Traceback (most recent call last):
+  File "/challenge/submissions/submission_8.py", line 3417, in _hybrid_try_xra_seed
+    new_pos = run_xplace_lefdef(
+              ^^^^^^^^^^^^^^^^^^
+  File "/challenge/submissions/bookshelf_to_lefdef.py", line 473, in run_xplace_lefdef
+    raise RuntimeError(f"Xplace LEF/DEF run failed in {elapsed:.1f}s (exit {res.returncode})")
+RuntimeError: Xplace LEF/DEF run failed in 12.3s (exit 1)
+[EVO108-XRA] start bench=ibm17 density=0.78 route_weight=0.015 bins=128 iters=1000 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+=== Xplace LEF/DEF stdout (tail) ===
+[   5.128] timing_start_iter: 100
+[   5.128] timing_init_weight: 0.05
+[   5.128] decay_factor: 0.3
+[   5.128] decay_boost: 3
+[   5.128] wire_resistance_per_micron: 2.535
+[   5.129] wire_capacitance_per_micron: 1.6e-16
+[   5.129] legalization: False
+[   5.129] detail_placement: False
+[   5.129] dp_engine: default
+[   5.129] eval_by_external: False
+[   5.129] eval_engine: ntuplace4dr
+[   5.129] final_route_eval: False
+[   5.129] log_freq: 100
+[   5.129] verbose_cpp_log: False
+[   5.129] cpp_log_level: 2
+[   5.129] result_dir: result
+[   5.129] exp_id: 2026-05-30-20:51:42_mgc_superblue12
+[   5.129] log_dir: log
+[   5.129] log_name: test.log
+[   5.129] eval_dir: eval
+[   5.129] draw_placement: False
+[   5.129] write_placement: True
+[   5.129] write_global_placement: True
+[   5.129] output_dir: /tmp/evo108_xra_ibm17_d0p780_rw0p0150_it1000_1/out
+[   5.129] output_prefix: design
+[   5.129]
+[   5.193] =================
+[   5.818] Design Info:
+benchmark: custom_lefdef
+design_name: design
+lef: /tmp/evo108_xra_ibm17_d0p780_rw0p0150_it1000_1/bench/design.lef
+def: /tmp/evo108_xra_ibm17_d0p780_rw0p0150_it1000_1/bench/design.def
+[   5.818] loading from original benchmark...
+[   6.480] Start place custom_lefdef/design
+[   6.480] Use Nesterov optimizer!
+[   6.823]
+===================
+#nodes = 3347, #nets = 45825, #pins = 133186
+#Mov = 2604, #Fix = 0, #IOPin = 743, #Blkg = 0
+#ConnMov = 2604, #FloatMov = 0, #ConnFix = 0, #FloatFix = 0, #ConnIOPin = 743, #FloatIOPin = 0
+#Macros = 749, #MovMacros = 6, #FixMacros = 743
+Core Info [np.float32(0.0), np.float32(203.0), np.float32(0.0), np.float32(202.2528)]
+Site Width = 712, Row Height = 4
+#Bins = (128, 128), UnitLen = (1.58594, 1.58010)
+target density = 0.78
+===================
+[   6.823] PlaceData(custom_lefdef/design, device=cuda:0, die_info=[4], die_ll=[2], die_ur=[2], hpwl_scale=[2], hyperedge_index=[2, 133186], hyperedge_list=[133186], hyperedge_list_end=
+[45825], is_macro=[3347], is_mov_macro=[3347], microns=2000, net_mask=[45825], net_names=[45825], net_to_num_pins=[45825], net_weight=[45825], node2pin_index=[2, 133186], node2pin_list=
+[133186], node2pin_list_end=[3347], node_area=[3347, 1], node_id2region_id=[3347], node_lpos=[3347, 2], node_names=[2604], node_pos=[3347, 2], node_size=[3347, 2], node_special_type=[33
+47], node_to_num_pins=[3347, 1], pin_id2net_id=[133186], pin_id2node_id=[133186], pin_names=[133186], pin_rel_cpos=[133186, 2], pin_rel_lpos=[133186, 2], pin_size=[133186, 2], region_bo
+xes=[1, 4], region_boxes_end=[1], regions=[1], unit_len=[2])
+[   6.824] [(0, 2604, 'Mov'), (2604, 2604, 'FloatMov'), (2604, 2604, 'Fix'), (2604, 3347, 'IOPin'), (3347, 3347, 'Blkg'), (3347, 3347, 'FloatIOPin'), (3347, 3347, 'FloatFix')]
+[   7.091] start gp
+[   7.124] iter: 0 | masked_hpwl: 0.00E+00 overflow: 0.0000 obj: NAN density_weight: NAN wa_coeff: 1.2664E+02
+=== stderr (tail) ===
+/opt/Xplace/src/param_scheduler.py:479: RuntimeWarning: invalid value encountered in scalar divide
+  return (np.max(x) - np.min(x)) / np.mean(x) < threshold
+Traceback (most recent call last):
+  File "/opt/Xplace/main.py", line 120, in <module>
+    main()
+  File "/opt/Xplace/main.py", line 116, in main
+    run_placement_main(args, logger)
+  File "/opt/Xplace/src/run_placement.py", line 45, in run_placement_main
+    run_placement_single(args, logger)
+  File "/opt/Xplace/src/run_placement.py", line 10, in run_placement_single
+    res = run_placement_main_nesterov(args, logger)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/run_placement_nesterov.py", line 460, in run_placement_main_nesterov
+    node_pos, iteration, gp_hpwl, overflow, gp_time, gp_per_iter = global_placement_main(
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/run_placement_nesterov.py", line 168, in global_placement_main
+    if ps.need_to_early_stop():
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/param_scheduler.py", line 437, in need_to_early_stop
+    if not self.enable_fence and self.check_divergence(
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/param_scheduler.py", line 489, in check_divergence
+    wl_ratio = (wl_mean - self.best_metric["hpwl"]) / self.best_metric["hpwl"]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+[EVO108-XRA] fallback reason=exception error=RuntimeError('Xplace LEF/DEF run failed in 10.8s (exit 1)')
+Traceback (most recent call last):
+  File "/challenge/submissions/submission_8.py", line 3417, in _hybrid_try_xra_seed
+    new_pos = run_xplace_lefdef(
+              ^^^^^^^^^^^^^^^^^^
+  File "/challenge/submissions/bookshelf_to_lefdef.py", line 473, in run_xplace_lefdef
+    raise RuntimeError(f"Xplace LEF/DEF run failed in {elapsed:.1f}s (exit {res.returncode})")
+RuntimeError: Xplace LEF/DEF run failed in 10.8s (exit 1)
+[EVO108-XRA] start bench=ibm17 density=0.72 route_weight=0.02 bins=128 iters=800 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+=== Xplace LEF/DEF stdout (tail) ===
+[   4.995] timing_start_iter: 100
+[   4.995] timing_init_weight: 0.05
+[   4.995] decay_factor: 0.3
+[   4.995] decay_boost: 3
+[   4.995] wire_resistance_per_micron: 2.535
+[   4.995] wire_capacitance_per_micron: 1.6e-16
+[   4.995] legalization: False
+[   4.995] detail_placement: False
+[   4.995] dp_engine: default
+[   4.995] eval_by_external: False
+[   4.995] eval_engine: ntuplace4dr
+[   4.995] final_route_eval: False
+[   4.995] log_freq: 100
+[   4.995] verbose_cpp_log: False
+[   4.995] cpp_log_level: 2
+[   4.995] result_dir: result
+[   4.995] exp_id: 2026-05-30-20:51:58_mgc_superblue12
+[   4.995] log_dir: log
+[   4.995] log_name: test.log
+[   4.996] eval_dir: eval
+[   4.996] draw_placement: False
+[   4.996] write_placement: True
+[   4.996] write_global_placement: True
+[   4.996] output_dir: /tmp/evo108_xra_ibm17_d0p720_rw0p0200_it800_1/out
+[   4.996] output_prefix: design
+[   4.996]
+[   5.058] =================
+[   5.624] Design Info:
+benchmark: custom_lefdef
+design_name: design
+lef: /tmp/evo108_xra_ibm17_d0p720_rw0p0200_it800_1/bench/design.lef
+def: /tmp/evo108_xra_ibm17_d0p720_rw0p0200_it800_1/bench/design.def
+[   5.624] loading from original benchmark...
+[   6.261] Start place custom_lefdef/design
+[   6.261] Use Nesterov optimizer!
+[   6.567]
+===================
+#nodes = 3347, #nets = 45825, #pins = 133186
+#Mov = 2604, #Fix = 0, #IOPin = 743, #Blkg = 0
+#ConnMov = 2604, #FloatMov = 0, #ConnFix = 0, #FloatFix = 0, #ConnIOPin = 743, #FloatIOPin = 0
+#Macros = 749, #MovMacros = 6, #FixMacros = 743
+Core Info [np.float32(0.0), np.float32(203.0), np.float32(0.0), np.float32(202.2528)]
+Site Width = 712, Row Height = 4
+#Bins = (128, 128), UnitLen = (1.58594, 1.58010)
+target density = 0.72
+===================
+[   6.567] PlaceData(custom_lefdef/design, device=cuda:0, die_info=[4], die_ll=[2], die_ur=[2], hpwl_scale=[2], hyperedge_index=[2, 133186], hyperedge_list=[133186], hyperedge_list_end=
+[45825], is_macro=[3347], is_mov_macro=[3347], microns=2000, net_mask=[45825], net_names=[45825], net_to_num_pins=[45825], net_weight=[45825], node2pin_index=[2, 133186], node2pin_list=
+[133186], node2pin_list_end=[3347], node_area=[3347, 1], node_id2region_id=[3347], node_lpos=[3347, 2], node_names=[2604], node_pos=[3347, 2], node_size=[3347, 2], node_special_type=[33
+47], node_to_num_pins=[3347, 1], pin_id2net_id=[133186], pin_id2node_id=[133186], pin_names=[133186], pin_rel_cpos=[133186, 2], pin_rel_lpos=[133186, 2], pin_size=[133186, 2], region_bo
+xes=[1, 4], region_boxes_end=[1], regions=[1], unit_len=[2])
+[   6.568] [(0, 2604, 'Mov'), (2604, 2604, 'FloatMov'), (2604, 2604, 'Fix'), (2604, 3347, 'IOPin'), (3347, 3347, 'Blkg'), (3347, 3347, 'FloatIOPin'), (3347, 3347, 'FloatFix')]
+[   6.814] start gp
+[   6.830] iter: 0 | masked_hpwl: 0.00E+00 overflow: 0.0000 obj: NAN density_weight: NAN wa_coeff: 1.2664E+02
+=== stderr (tail) ===
+/opt/Xplace/src/param_scheduler.py:479: RuntimeWarning: invalid value encountered in scalar divide
+  return (np.max(x) - np.min(x)) / np.mean(x) < threshold
+Traceback (most recent call last):
+  File "/opt/Xplace/main.py", line 120, in <module>
+    main()
+  File "/opt/Xplace/main.py", line 116, in main
+    run_placement_main(args, logger)
+  File "/opt/Xplace/src/run_placement.py", line 45, in run_placement_main
+    run_placement_single(args, logger)
+  File "/opt/Xplace/src/run_placement.py", line 10, in run_placement_single
+    res = run_placement_main_nesterov(args, logger)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/run_placement_nesterov.py", line 460, in run_placement_main_nesterov
+    node_pos, iteration, gp_hpwl, overflow, gp_time, gp_per_iter = global_placement_main(
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/run_placement_nesterov.py", line 168, in global_placement_main
+    if ps.need_to_early_stop():
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/param_scheduler.py", line 437, in need_to_early_stop
+    if not self.enable_fence and self.check_divergence(
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/Xplace/src/param_scheduler.py", line 489, in check_divergence
+    wl_ratio = (wl_mean - self.best_metric["hpwl"]) / self.best_metric["hpwl"]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+[EVO108-XRA] fallback reason=exception error=RuntimeError('Xplace LEF/DEF run failed in 10.0s (exit 1)')
+Traceback (most recent call last):
+  File "/challenge/submissions/submission_8.py", line 3417, in _hybrid_try_xra_seed
+    new_pos = run_xplace_lefdef(
+              ^^^^^^^^^^^^^^^^^^
+  File "/challenge/submissions/bookshelf_to_lefdef.py", line 473, in run_xplace_lefdef
+    raise RuntimeError(f"Xplace LEF/DEF run failed in {elapsed:.1f}s (exit {res.returncode})")
+RuntimeError: Xplace LEF/DEF run failed in 10.0s (exit 1)
+[EVO108-HYBRID] selected_seed=evo108
+[EVO108-GPU] starting GPU CD seconds=3226.0 force_full_time=1 target_total_s=3300.0
+[EVO108-GPU] pass=0 accepted=7333 eval=114821 cur=1.281469 best=1.281469 wl=0.069753 den=0.569227 cong=1.854205 mode=normal plateau=0 rem=2031.4s
+[EVO108-GPU] pass=1 accepted=2601 eval=89035 cur=1.263565 best=1.263565 wl=0.069509 den=0.559089 cong=1.829025 mode=unsat_big_top1875 plateau=0 rem=816.9s
+[EVO108-GPU] pass=2 accepted=1571 eval=85286 cur=1.256218 best=1.256218 wl=0.069364 den=0.551131 cong=1.822577 mode=unsat_big_top1875 plateau=0 rem=0.0s
+[EVO108-GPU] SUMMARY proxy=1.256218 wl=0.069364 den=0.551131 cong=1.822577 total=3292.56s
+proxy=1.2562  (wl=0.069 den=0.551 cong=1.823)  INVALID (1 overlaps)  [3292.61s]
+[JUDGE_USER]@hrt-judge:~/Archgen2/macro-place-challenge-2026-submission$
+

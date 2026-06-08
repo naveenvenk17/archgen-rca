@@ -1,0 +1,63 @@
+﻿================================================================================
+evaluate Â· OptimalPlacer  (submissions/submission_8.py)
+================================================================================
+
+  ibm17... #[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] start bench=ibm17 density=0.8 route_weight=0.01 bins=128 iters=1200 timeout=300.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=293 overlap_after=0 dt=7.02s
+[EVO108-XRA] done dt=31.9s moved=2604/2604 proxy=1.551982 wl=0.065464 den=0.474418 cong=2.498619 overlap=0
+[EVO108-XRA] candidate=xra_archive gate accept reason=none evo_proxy=1.672916 xra_proxy=1.551982 xra_den=0.474418 xra_cong=2.498619
+[EVO108-XRA] start bench=ibm17 density=0.78 route_weight=0.015 bins=128 iters=1000 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=379 overlap_after=0 dt=7.02s
+[EVO108-XRA] done dt=29.9s moved=2604/2604 proxy=1.395723 wl=0.063725 den=0.500600 cong=2.163398 overlap=0
+[EVO108-XRA] candidate=xra_conservative gate accept reason=none evo_proxy=1.672916 xra_proxy=1.395723 xra_den=0.500600 xra_cong=2.163398
+[EVO108-XRA] start bench=ibm17 density=0.72 route_weight=0.02 bins=128 iters=800 timeout=180.0
+#[INFO] Reading from external/MacroPlacement/Testcases/ICCAD04/ibm17/netlist.pb.txt
+[INFO] Retrieving Meta information from .plc comments
+#[PLACEMENT GRID] Col: 51, Row: 44
+#[ROUTES PER MICRON] Hor: 65.96, Ver: 106.96
+#[CONGESTION SMOOTH RANGE] Smooth Range: 2
+#[OVERLAP THRESHOLD] Threshold: 0.0040
+[EVO108-XRA] legalize overlap_before=1466 overlap_after=0 dt=7.01s
+[EVO108-XRA] done dt=21.5s moved=2604/2604 proxy=3.016152 wl=0.040542 den=2.459440 cong=3.491780 overlap=0
+[EVO108-XRA] candidate=xra_safe gate reject reason=density_abs=2.4594>1.2500,density_ratio=2.4594>0.7049*1.80+0.20,congestion_abs=3.4918>3.2000 evo_proxy=1.672916 xra_proxy=3.016152 xra_den=2.459440 xra_cong=3.491780
+[EVO108-SCOUT] start candidate=evo108 seed_proxy=1.672916 seconds=75.0
+[EVO108-GPU] pass=0 accepted=360 eval=6138 cur=1.525693 best=1.525693 wl=0.067288 den=0.775465 cong=2.141345 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=evo108 seed_proxy=1.672916 scout_proxy=1.525693 wl=0.067288 den=0.775465 cong=2.141345 overlap=1
+[EVO108-SCOUT] start candidate=xra_archive seed_proxy=1.551982 seconds=75.0
+[EVO108-GPU] pass=0 accepted=271 eval=6144 cur=1.507514 best=1.507514 wl=0.072072 den=0.654753 cong=2.216132 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=xra_archive seed_proxy=1.551982 scout_proxy=1.507514 wl=0.072072 den=0.654753 cong=2.216132 overlap=0
+[EVO108-SCOUT] start candidate=xra_conservative seed_proxy=1.395723 seconds=75.0
+[EVO108-GPU] pass=0 accepted=304 eval=6141 cur=1.373411 best=1.373411 wl=0.072357 den=0.685714 cong=1.916395 mode=normal plateau=0 rem=0.0s
+[EVO108-SCOUT] done candidate=xra_conservative seed_proxy=1.395723 scout_proxy=1.373411 wl=0.072357 den=0.685714 cong=1.916395 overlap=0
+[EVO108-HYBRID] selected_seed=xra_conservative
+[EVO108-GPU] starting GPU CD seconds=2958.7 force_full_time=1 target_total_s=3300.0
+[EVO108-GPU] pass=0 accepted=6290 eval=111465 cur=1.192821 best=1.192821 wl=0.074524 den=0.514694 cong=1.721899 mode=normal plateau=0 rem=1528.8s
+[EVO108-GPU] pass=1 accepted=2265 eval=88834 cur=1.178070 best=1.178070 wl=0.073872 den=0.506875 cong=1.701522 mode=unsat_big_top1875 plateau=0 rem=442.5s
+[EVO108-GPU] pass=2 accepted=179 eval=38258 cur=1.178143 best=1.177464 wl=0.074062 den=0.511708 cong=1.696454 mode=unsat_big_top1875 plateau=0 rem=0.0s
+[EVO108-GPU] SUMMARY proxy=1.177464 wl=0.074013 den=0.507003 cong=1.699901 total=3291.15s
+proxy=1.1775  (wl=0.074 den=0.507 cong=1.700)  VALID  [3291.28s]
+

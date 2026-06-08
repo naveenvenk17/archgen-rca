@@ -1,0 +1,57 @@
+﻿{
+    "note":  "Vast.ai RTX 6000 Ada-class environment considered during RCA; final run notes were tracked separately in RCA thread 019e4d6c-953a-7c53-82a4-4beb80333990.",
+    "gpu_name":  [
+                     "RTX 6000Ada",
+                     "RTX 6000Ada",
+                     "RTX 6000Ada",
+                     "RTX 6000Ada"
+                 ],
+    "gpu_ram_mib":  [
+                        46068,
+                        49140,
+                        49140,
+                        49140
+                    ],
+    "compute_capability":  [
+                               890,
+                               890,
+                               890,
+                               890
+                           ],
+    "driver_version":  [
+                           "560.35.03",
+                           "565.57.01",
+                           "570.211.01",
+                           "580.119.02"
+                       ],
+    "cuda_max_good":  [
+                          12.6,
+                          12.7,
+                          12.8,
+                          13.0
+                      ],
+    "cpu_name":  [
+                     "AMD EPYC 7443 24-Core Processor",
+                     "AMD EPYC 7C13 64-Core Processor",
+                     "XEON® PLATINUM 8558",
+                     "AMD EPYC 9654 96-Core Processor"
+                 ],
+    "effective_cpu_cores":  [
+                                12.0,
+                                21.333333333333332,
+                                24.0,
+                                48.0
+                            ],
+    "cpu_ram_mib":  [
+                        64474,
+                        85933,
+                        257985,
+                        120727
+                    ],
+    "os_version":  [
+                       "22.04",
+                       "22.04",
+                       "22.04",
+                       "22.04"
+                   ]
+}
